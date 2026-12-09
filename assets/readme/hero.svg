@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .pill-txt { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
+      .hero-title { font-size: 34px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .hero-sub { font-size: 15.5px; font-weight: 500; fill: #475569; }
+      .chip { font-size: 12.5px; font-weight: 700; fill: #1E40AF; }
+      .cmd { font-size: 12.5px; font-weight: 600; fill: #0F172A; }
+      .mini-lbl { font-size: 11px; font-weight: 700; fill: #64748B; }
+      .mini-title { font-size: 12.5px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .icon { stroke: #1E293B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Rounded Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Column: Identity + Value + Command -->
+  <g transform="translate(48, 44)">
+    <rect x="0" y="0" width="146" height="24" rx="12" fill="#2563EB"/>
+    <text x="73" y="16" text-anchor="middle" class="mono pill-txt">AGENT SKILL · MIT</text>
+
+    <text x="0" y="72" class="t hero-title">vint-readme-design</text>
+    <text x="0" y="108" class="t hero-sub">用纯白极简线稿 SVG 与克制 Markdown，</text>
+    <text x="0" y="132" class="t hero-sub">让访客 10 秒看懂你的 GitHub 仓库、30 秒跑起第一条命令。</text>
+
+    <!-- 3 Feature Chips -->
+    <rect x="0"   y="158" width="122" height="30" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="61"  y="178" text-anchor="middle" class="t chip">纯白明暗双适配</text>
+
+    <rect x="134" y="158" width="122" height="30" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="195" y="178" text-anchor="middle" class="t" style="font-size:12.5px;font-weight:700;fill:#166534;">零外链纯 SVG</text>
+
+    <rect x="268" y="158" width="132" height="30" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+    <text x="334" y="178" text-anchor="middle" class="t" style="font-size:12.5px;font-weight:700;fill:#9A3412;">确定性自动校验</text>
+
+    <!-- Install Command Pill -->
+    <rect x="0" y="206" width="400" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="18" y="231" class="mono cmd">$ npx skills add VintLin/vint-readme-design</text>
+  </g>
+
+  <!-- Right Column: Project-Native Visual Proof (GitHub README Mini-Frame) -->
+  <g transform="translate(524, 38)">
+    <!-- Outer GitHub README Window -->
+    <rect x="0" y="0" width="388" height="264" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.7"/>
+    <!-- Window Chrome -->
+    <line x1="0" y1="30" x2="388" y2="30" stroke="#1E293B" stroke-width="1.5"/>
+    <circle cx="18" cy="15" r="4" fill="#FCE7F3" stroke="#1E293B" stroke-width="1.3"/>
+    <circle cx="32" cy="15" r="4" fill="#FFF7ED" stroke="#1E293B" stroke-width="1.3"/>
+    <circle cx="46" cy="15" r="4" fill="#DCFCE7" stroke="#1E293B" stroke-width="1.3"/>
+    <text x="64" y="19" class="mono mini-lbl">README.md</text>
+
+    <!-- Mini Hero Block inside Frame -->
+    <rect x="18" y="44" width="352" height="68" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+    <rect x="30" y="56" width="52" height="12" rx="6" fill="#2563EB"/>
+    <text x="30" y="88" class="t mini-title">Hero · 价值与证据前置</text>
+    <rect x="258" y="54" width="98" height="48" rx="6" fill="#E0F7FA" class="icon"/>
+    <path d="M 276 78 L 296 78 M 306 78 L 336 78" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- Mini 2-Col Proof Grid -->
+    <rect x="18"  y="124" width="170" height="58" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="103" y="150" text-anchor="middle" class="t mini-title" style="fill:#1E40AF;">SVG 视觉层</text>
+    <text x="103" y="168" text-anchor="middle" class="t mini-lbl">蓝图 · 对比 · 流程</text>
+
+    <rect x="200" y="124" width="170" height="58" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="285" y="150" text-anchor="middle" class="t mini-title" style="fill:#166534;">Markdown 内容层</text>
+    <text x="285" y="168" text-anchor="middle" class="t mini-lbl">可搜索 · 可复制命令</text>
+
+    <!-- Mini Audit Pass Bar -->
+    <rect x="18" y="196" width="352" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <circle cx="42" cy="220" r="11" fill="#DCFCE7" class="icon"/>
+    <path d="M 37 220 L 41 224 L 48 216" fill="none" class="icon"/>
+    <text x="64" y="217" class="mono" style="font-size:11.5px;font-weight:700;fill:#0F172A;">audit_readme.py → PASS (0 errors)</text>
+    <text x="64" y="234" class="t mini-lbl">路径校验 · Alt 校验 · 无隐私泄漏</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .title { font-size: 24px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .subtitle { font-size: 16px; font-weight: 500; font-style: italic; fill: #94A3B8; }
+      .step-title { font-size: 15.5px; font-weight: 700; fill: #0F172A; }
+      .step-sub { font-size: 12.5px; font-weight: 500; fill: #64748B; }
+      .icon { stroke: #1E293B; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect x="0.5" y="0.5" width="919" height="259" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Top-Left Header -->
+  <text x="44" y="48" class="t title">四步执行流程</text>
+  <text x="208" y="48" class="t subtitle">先读真实仓库，再做视觉与文案，最后脚本门禁验收</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(72, 92)">
+    <g transform="translate(36, 0)">
+      <path d="M 4 10 a 3 3 0 0 1 3 -3 h 14 l 5 5 h 22 a 3 3 0 0 1 3 3 v 26 a 3 3 0 0 1 -3 3 h -41 a 3 3 0 0 1 -3 -3 z" fill="#E0F7FA" class="icon"/>
+      <circle cx="42" cy="36" r="11" fill="#FFFFFF" class="icon"/>
+      <line x1="50" y1="44" x2="58" y2="52" class="icon"/>
+    </g>
+    <text x="66" y="92" text-anchor="middle" class="t step-title">1. 读仓取证</text>
+    <text x="66" y="114" text-anchor="middle" class="t step-sub">提炼 4 行真实事实</text>
+  </g>
+
+  <polygon points="246,122 258,129 246,136" fill="#1E293B"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(284, 92)">
+    <g transform="translate(36, 0)">
+      <rect x="6" y="4" width="46" height="50" rx="5" fill="#FFFFFF" class="icon"/>
+      <rect x="14" y="13" width="30" height="8" rx="4" fill="#DBEAFE" class="icon"/>
+      <line x1="14" y1="30" x2="42" y2="30" class="icon"/>
+      <line x1="14" y1="40" x2="34" y2="40" class="icon"/>
+    </g>
+    <text x="66" y="92" text-anchor="middle" class="t step-title">2. 重排叙事</text>
+    <text x="66" y="114" text-anchor="middle" class="t step-sub">证据前置 · 删去套话</text>
+  </g>
+
+  <polygon points="458,122 470,129 458,136" fill="#1E293B"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(496, 92)">
+    <g transform="translate(36, 0)">
+      <rect x="4" y="8" width="52" height="42" rx="6" fill="#FFF7ED" class="icon"/>
+      <circle cx="22" cy="24" r="7" fill="#FFFFFF" class="icon"/>
+      <path d="M 10 44 L 28 30 L 40 40 L 48 33 L 54 44" fill="none" class="icon"/>
+    </g>
+    <text x="66" y="92" text-anchor="middle" class="t step-title">3. 绘纯白 SVG</text>
+    <text x="66" y="114" text-anchor="middle" class="t step-sub">复用 Vint 线稿色板</text>
+  </g>
+
+  <polygon points="670,122 682,129 670,136" fill="#1E293B"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(708, 92)">
+    <g transform="translate(36, 0)">
+      <rect x="6" y="6" width="48" height="46" rx="8" fill="#DCFCE7" class="icon"/>
+      <path d="M 19 29 L 27 37 L 42 20" fill="none" class="icon"/>
+    </g>
+    <text x="66" y="92" text-anchor="middle" class="t step-title">4. 脚本验收</text>
+    <text x="66" y="114" text-anchor="middle" class="t step-sub">零断链 · 零隐私泄漏</text>
+  </g>
+</svg>
