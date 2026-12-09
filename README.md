@@ -1,59 +1,82 @@
-<p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="vint-readme-design：用纯白极简线稿 SVG 与克制 Markdown，让访客 10 秒看懂 GitHub 仓库">
+<p align="right">
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-把冗长、失焦的 GitHub README 改造成清晰克制的工程首页，或按需单独生成纯白底、明暗模式通吃的自包含 SVG 配图，并附带零依赖 Python 脚本做确定性交付校验。
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="vint-readme-design: minimalist pure-white SVG and crisp Markdown for high-signal GitHub READMEs">
+</p>
 
-## 三种执行模式
+<p align="center">
+  <a href="./SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-vint--readme--design-2563EB?style=flat-square" alt="Agent Skill vint-readme-design"></a>
+  <img src="https://img.shields.io/badge/python-%3E%3D3.10-16A34A?style=flat-square" alt="Python 3.10+">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F172A?style=flat-square" alt="MIT License"></a>
+</p>
 
-| 模式 | 修改范围 | 默认不动的内容 |
+Turn cluttered GitHub READMEs into calm, high-signal engineering homepages—or generate pure-white, dark-mode-safe SVG visual assets on demand—backed by a zero-dependency Python auditor.
+
+## Three Execution Modes
+
+| Mode | What It Changes | Untouched by Default |
 | :--- | :--- | :--- |
-| **README 模式** | 重排叙事顺序、精简文案、生成 `assets/readme/*.svg` 并更新 `README.md` | 未获授权不提交、不推送、不发 PR |
-| **仅配图模式** | 只产出指定的 Hero、对比图、流程图或架构图 SVG | 不改动现有 `README.md` 文案与链接 |
-| **只读审计模式** | 输出清晰度、断链、Alt 缺失与隐私泄漏检查报告 | 不修改仓库内任何文件 |
+| **README mode** | Reading order, copy hierarchy, optional open-source modules (i18n, badges, FAQ, Star History), and `assets/readme/*.svg` | Never commits, pushes, or opens PRs without approval |
+| **Asset-only mode** | Creates only the requested Hero, before/after, workflow, or architecture SVG | Leaves `README.md` copy and links unchanged |
+| **Audit mode** | Reports clarity, broken links, missing `alt`, SVG safety, and leaked absolute paths | Read-only—modifies zero files |
 
-## 视觉与流程示例
+## Visual & Workflow Examples
 
 <p align="center">
-  <img src="./assets/readme/before-after.svg" width="100%" alt="改造前后对比：从堆砌内部术语到价值前置、纯白 SVG 明暗适配与脚本自动校验">
+  <img src="./assets/readme/before-after.svg" width="100%" alt="Before and after comparison: from internal jargon to value-first hierarchy, pure-white SVGs, and automated auditing">
 </p>
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="四步执行流程：读仓取证、重排叙事、绘纯白 SVG、脚本验收">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="Four-step workflow: inspect repo, restructure story, author pure-white SVGs, audit delivery">
 </p>
 
-与 `vint-draw` 共享同一套纯白极简线稿视觉系统（`#FFFFFF` 圆角画布、`#E2E8F0` 极细边框、`#1E293B` 几何线稿与四色语义粉彩），Markdown 保留可搜索文本与可复制命令，绝不把整页压成一张大图。
+Shares the exact pure-white line-art visual system with [`vint-draw`](https://github.com/VintLin/vint-draw) (`#FFFFFF` rounded canvas, `#E2E8F0` hairline frame, `#1E293B` geometric icons, and 4 semantic pastel accents) while keeping all text and commands searchable and copyable in Markdown.
 
-## 安装与使用
+## Install & Quick Start
 
-### 1. 命令行安装
+### Install via CLI
 
 ```bash
 npx skills add VintLin/vint-readme-design
 ```
 
-### 2. 发给 Agent 安装
+### Install via Agent
 
-将仓库地址 `https://github.com/VintLin/vint-readme-design` 直接发给当前 Agent，说明“帮我安装这个 Skill”。
+Send `https://github.com/VintLin/vint-readme-design` to your coding agent and ask it to install this Skill.
 
-### 3. 直接调用示例
+### Usage Examples
 
 ```text
-用 $vint-readme-design 重构当前仓库的 README，保持真实项目事实，先做本地校验不要推送。
+Use $vint-readme-design to redesign this repository's README around verified project facts and audit it locally before pushing.
 ```
 
 ```text
-用 $vint-readme-design 的仅配图模式，为当前仓库绘制一张纯白底 Hero SVG，不改动 README.md。
+Use $vint-readme-design in asset-only mode to draw a pure-white Hero SVG without editing README.md.
 ```
 
 ```text
-用 $vint-readme-design 只读审计当前仓库的 README，列出信息顺序、断链和隐私风险。
+Use $vint-readme-design to run a read-only audit of README.md and README.zh-CN.md.
 ```
 
-完整执行规则、内容架构与 SVG 安全规范见 [`SKILL.md`](./SKILL.md)。
+Full rules, optional open-source module templates, and GitHub SVG constraints live in [`SKILL.md`](./SKILL.md).
 
-## 运行要求、边界与协议
+## Requirements & Boundaries
 
-- **运行要求**：Markdown 与纯 SVG 生成无任何外部依赖；运行交付审计脚本 `python3 scripts/audit_readme.py README.md` 仅需 Python 3.10+ 标准库。
-- **使用边界**：绝不虚构 Star 数、性能基准或用户背书；默认拦截本机绝对路径与敏感凭据进入公开文件；不包含 AI 人物插画或强制动效 GIF（需要真实界面展示时优先使用项目原图截图）。
-- **开源协议**：[MIT](./LICENSE)
+- **Requirements**: Pure Markdown/SVG authoring needs zero dependencies; running `python3 scripts/audit_readme.py README.md [README.zh-CN.md ...]` requires Python 3.10+ standard library only.
+- **Boundaries**: Never fabricates stars, benchmarks, or testimonials; blocks leaked personal paths and credentials from public files; prefers real screenshots and pure vector SVGs over decorative GIFs.
+
+## Star History
+
+<a href="https://www.star-history.com/#VintLin/vint-readme-design&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=VintLin/vint-readme-design&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=VintLin/vint-readme-design&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=VintLin/vint-readme-design&type=Date" />
+ </picture>
+</a>
+
+## License
+
+[MIT](./LICENSE)
