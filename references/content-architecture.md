@@ -2,16 +2,20 @@
 
 A great GitHub README is an adoption funnel, not an internal wiki. Keep searchable text and copyable commands in Markdown; use SVG only where visual hierarchy or architecture communicates faster than prose.
 
-## 1. Core 6-Section Reading Order (Every Repo)
+## 1. Unified 8-Part Bilingual Skeleton (Default for Every Repo)
 
-| # | Section | Goal | Length Budget |
-| :---: | :--- | :--- | :--- |
-| **1** | **Hero Banner** | Identify name + plain-language value + visual proof motif in 3 seconds | 1 full-width `assets/readme/hero.svg` (`width="100%"`) |
-| **2** | **Value Hook** | State what problem it solves and what it outputs without jargon | 1–2 sentences |
-| **3** | **Capabilities / Modes** | Show how it works or what modes/options exist | 1 compact table or 4–6 bullets |
-| **4** | **Real Proof / Examples** | Show real outputs, before/after contrast, or live screenshots | 2–6 images in 2-col (`49%`) or 3-col (`32%`) centered grid |
-| **5** | **Install & Quickstart** | Shortest path from zero to first successful run | Agent install / CLI command + 2–3 copyable examples |
-| **6** | **Boundaries & License** | Dependencies, known limits, privacy guarantees, and license | 1 short paragraph + license link |
+Default to **bilingual (`README.md` English + `README.zh-CN.md` 简体中文)** with identical section order so every repository in the portfolio feels structurally unified:
+
+| # | Section (EN / ZH) | Goal |
+| :---: | :--- | :--- |
+| **1** | **i18n Switcher** | Top-right `English · 简体中文` switcher |
+| **2** | **Hero Banner + 3 Badges** | Full-width `assets/readme/hero.svg` + 3 real `flat-square` badges |
+| **3** | **Value Hook** | 1–2 plain sentences stating what it solves |
+| **4** | **`## Overview` / `## 核心能力`** | Compact table of modules/modes (+ optional proof/workflow SVG) |
+| **5** | **`## Quick Start` / `## 快速开始`** | Shortest install + first copyable commands/prompts |
+| **6** | **`## Architecture & Boundaries` / `## 架构与边界`** | Key doc links, runtime boundaries, and privacy rules |
+| **7** | **`## Star History`** | Dark-mode-safe `<picture>` Star History chart (included on private repos too so it activates immediately upon going public) |
+| **8** | **`## License` / `## 开源协议`** | License link or private-repo notice |
 
 ---
 

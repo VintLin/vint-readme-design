@@ -30,15 +30,15 @@ Exclude private material by default: personal absolute paths, credentials, raw l
 *Done when*: the 4-line brief is grounded 100% in verified repository files.
 
 ### 2. Structure the README reading order (README mode)
-Follow [`references/content-architecture.md`](references/content-architecture.md). Sequence sections so proof and value appear before implementation detail:
-1. **Hero Banner** (`assets/readme/hero.svg`)
-2. **One-sentence value** (1–2 plain sentences)
-3. **Core capabilities / modes** (compact table or 4–6 bullets)
-4. **Visual proof / examples** (2-column `49%` or 3-column `32%` grid of real outputs)
-5. **Install & quickstart** (Agent install + CLI install + 2–3 copyable prompts/commands)
-6. **Boundaries & License**
-
-For public apps, CLIs, and libraries, selectively plug in optional open-source modules from [`references/content-architecture.md`](references/content-architecture.md) (i18n language switcher, 3–4 real `flat-square` badges, Why This Exists, Command Map, FAQ, dark-mode-safe Star History, Development notes) only when they genuinely help readers.
+Follow [`references/content-architecture.md`](references/content-architecture.md). Every repository uses the **same unified bilingual structure** (`README.md` English default + `README.zh-CN.md` 简体中文) unless the user explicitly asks for single-language:
+1. **Top-right i18n Switcher** (`English · 简体中文`)
+2. **Hero Banner** (`assets/readme/hero.svg`) + **3 `flat-square` Badges**
+3. **One-sentence value** (1–2 plain sentences)
+4. **`## Overview` / `## 核心能力`** (compact table + optional visual proof grid)
+5. **`## Quick Start` / `## 快速开始`** (install + key commands/prompts)
+6. **`## Architecture & Boundaries` / `## 架构与边界`** (doc links, limits, privacy)
+7. **`## Star History`** (dark-mode-safe `<picture>` chart, pre-wired for both public and future-public repos)
+8. **`## License` / `## 开源协议`**
 
 *Done when*: every section has a distinct job, zero repeated slogans, and all commands remain copyable Markdown (never rasterized inside images).
 
