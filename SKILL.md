@@ -36,7 +36,9 @@ Follow [`references/content-architecture.md`](references/content-architecture.md
 3. **Core capabilities / modes** (compact table or 4–6 bullets)
 4. **Visual proof / examples** (2-column `49%` or 3-column `32%` grid of real outputs)
 5. **Install & quickstart** (Agent install + CLI install + 2–3 copyable prompts/commands)
-6. **Requirements, boundaries & license**
+6. **Boundaries & License**
+
+For public apps, CLIs, and libraries, selectively plug in optional open-source modules from [`references/content-architecture.md`](references/content-architecture.md) (i18n language switcher, 3–4 real `flat-square` badges, Why This Exists, Command Map, FAQ, dark-mode-safe Star History, Development notes) only when they genuinely help readers.
 
 *Done when*: every section has a distinct job, zero repeated slogans, and all commands remain copyable Markdown (never rasterized inside images).
 
@@ -53,7 +55,7 @@ Consult [`references/visual-system.md`](references/visual-system.md) and [`refer
 Run the bundled deterministic auditor:
 
 ```bash
-python3 scripts/audit_readme.py /path/to/repo/README.md
+python3 scripts/audit_readme.py /path/to/repo/README.md [README.zh-CN.md ...]
 ```
 
 Fix any errors (missing local assets, missing `alt` text, leaked absolute paths, forbidden SVG tags, or oversized files). Show the user what changed and do not commit, push, or open PRs without explicit approval.

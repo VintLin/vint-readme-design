@@ -145,10 +145,15 @@ def audit_readme(readme_path: Path) -> int:
 
 
 def main() -> int:
-    if len(sys.argv) != 2 or sys.argv[1] in ("-h", "--help"):
-        print("Usage: python3 scripts/audit_readme.py <path/to/README.md>")
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print("Usage: python3 scripts/audit_readme.py <path/to/README.md> [more READMEs...]")
         return 0 if len(sys.argv) == 2 else 1
-    return audit_readme(Path(sys.argv[1]).resolve())
+    exit_code = 0
+    for arg in sys.argv[1:]:
+        code = audit_readme(Path(arg).resolve())
+        if code != 0:
+            exit_code = code
+    return exit_code
 
 
 if __name__ == "__main__":
