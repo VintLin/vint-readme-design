@@ -1,81 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">vint-readme-design: Minimalist GitHub README &amp; SVG Skill</title>
+  <desc id="svg-desc">Turn cluttered GitHub READMEs into calm, high-signal engineering homepages with light-first SVGs and a zero-dependency Python auditor.</desc>
   <defs>
-    <style>
-      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
-      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
-      .pill-txt { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
-      .hero-title { font-size: 34px; font-weight: 800; font-style: italic; fill: #0F172A; }
-      .hero-sub { font-size: 15.5px; font-weight: 500; fill: #475569; }
-      .chip { font-size: 12.5px; font-weight: 700; fill: #1E40AF; }
-      .cmd { font-size: 12.5px; font-weight: 600; fill: #0F172A; }
-      .mini-lbl { font-size: 11px; font-weight: 700; fill: #64748B; }
-      .mini-title { font-size: 12.5px; font-weight: 800; font-style: italic; fill: #0F172A; }
-      .icon { stroke: #1E293B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
     </marker>
   </defs>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="338" rx="13.5" fill="url(#dot-grid)" />
+  <g>
+    <rect x="48" y="48" width="242" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
+    <text x="169" y="65" text-anchor="middle" class="t-mono-tag c-blue">AGENT SKILL · ZERO-DEP AUDITOR</text>
 
-  <!-- Pure White Rounded Canvas -->
-  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="48" y="114" class="t-display">vint-readme-design</text>
+    <text x="48" y="144" class="t-body">High-signal GitHub READMEs &amp; light-first SVGs.</text>
 
-  <!-- Left Column: Identity + Value + Command -->
-  <g transform="translate(48, 44)">
-    <rect x="0" y="0" width="146" height="24" rx="12" fill="#2563EB"/>
-    <text x="73" y="16" text-anchor="middle" class="mono pill-txt">AGENT SKILL · MIT</text>
+    <rect x="48" y="176" width="122" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
+    <text x="109" y="195" text-anchor="middle" class="t-tag c-blue">8-Part Skeleton</text>
+    <rect x="180" y="176" width="104" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
+    <text x="232" y="195" text-anchor="middle" class="t-tag c-emerald">Light / Dark</text>
+    <rect x="294" y="176" width="110" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
+    <text x="349" y="195" text-anchor="middle" class="t-tag c-amber">Python Audit</text>
 
-    <text x="0" y="72" class="t hero-title">vint-readme-design</text>
-    <text x="0" y="108" class="t hero-sub">用纯白极简线稿 SVG 与克制 Markdown，</text>
-    <text x="0" y="132" class="t hero-sub">让访客 10 秒看懂你的 GitHub 仓库、30 秒跑起第一条命令。</text>
-
-    <!-- 3 Feature Chips -->
-    <rect x="0"   y="158" width="122" height="30" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
-    <text x="61"  y="178" text-anchor="middle" class="t chip">纯白明暗双适配</text>
-
-    <rect x="134" y="158" width="122" height="30" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
-    <text x="195" y="178" text-anchor="middle" class="t" style="font-size:12.5px;font-weight:700;fill:#166534;">零外链纯 SVG</text>
-
-    <rect x="268" y="158" width="132" height="30" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
-    <text x="334" y="178" text-anchor="middle" class="t" style="font-size:12.5px;font-weight:700;fill:#9A3412;">确定性自动校验</text>
-
-    <!-- Install Command Pill -->
-    <rect x="0" y="206" width="400" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="18" y="231" class="mono cmd">$ npx skills add VintLin/vint-readme-design</text>
+    <g transform="translate(48, 238)">
+      <rect x="0" y="0" width="416" height="44" rx="12" class="card" />
+      <text x="20" y="27" class="t-mono">$</text>
+      <text x="38" y="27" class="t-mono-ink">npx skills add VintLin/vint-readme-design</text>
+    </g>
   </g>
 
-  <!-- Right Column: Project-Native Visual Proof (GitHub README Mini-Frame) -->
-  <g transform="translate(524, 38)">
-    <!-- Outer GitHub README Window -->
-    <rect x="0" y="0" width="388" height="264" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.7"/>
-    <!-- Window Chrome -->
-    <line x1="0" y1="30" x2="388" y2="30" stroke="#1E293B" stroke-width="1.5"/>
-    <circle cx="18" cy="15" r="4" fill="#FCE7F3" stroke="#1E293B" stroke-width="1.3"/>
-    <circle cx="32" cy="15" r="4" fill="#FFF7ED" stroke="#1E293B" stroke-width="1.3"/>
-    <circle cx="46" cy="15" r="4" fill="#DCFCE7" stroke="#1E293B" stroke-width="1.3"/>
-    <text x="64" y="19" class="mono mini-lbl">README.md</text>
-
-    <!-- Mini Hero Block inside Frame -->
-    <rect x="18" y="44" width="352" height="68" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
-    <rect x="30" y="56" width="52" height="12" rx="6" fill="#2563EB"/>
-    <text x="30" y="88" class="t mini-title">Hero · 价值与证据前置</text>
-    <rect x="258" y="54" width="98" height="48" rx="6" fill="#E0F7FA" class="icon"/>
-    <path d="M 276 78 L 296 78 M 306 78 L 336 78" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 3"/>
-
-    <!-- Mini 2-Col Proof Grid -->
-    <rect x="18"  y="124" width="170" height="58" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
-    <text x="103" y="150" text-anchor="middle" class="t mini-title" style="fill:#1E40AF;">SVG 视觉层</text>
-    <text x="103" y="168" text-anchor="middle" class="t mini-lbl">蓝图 · 对比 · 流程</text>
-
-    <rect x="200" y="124" width="170" height="58" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
-    <text x="285" y="150" text-anchor="middle" class="t mini-title" style="fill:#166534;">Markdown 内容层</text>
-    <text x="285" y="168" text-anchor="middle" class="t mini-lbl">可搜索 · 可复制命令</text>
-
-    <!-- Mini Audit Pass Bar -->
-    <rect x="18" y="196" width="352" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-    <circle cx="42" cy="220" r="11" fill="#DCFCE7" class="icon"/>
-    <path d="M 37 220 L 41 224 L 48 216" fill="none" class="icon"/>
-    <text x="64" y="217" class="mono" style="font-size:11.5px;font-weight:700;fill:#0F172A;">audit_readme.py → PASS (0 errors)</text>
-    <text x="64" y="234" class="t mini-lbl">路径校验 · Alt 校验 · 无隐私泄漏</text>
+  <g transform="translate(488, 28)">
+    <rect x="0" y="0" width="428" height="284" rx="14" class="card" />
+    <g data-hairline-component="window">
+<path d="M87 139.36L87.85 137.18L90 135.24L163.44 88.24L166.69 86.73L170.71 85.79L175.12 85.52L179.48 85.94L183.37 87.02L335.55 146.47L338.58 148.09L340.46 150.11L341 152.31L341 159.69L340.15 161.87L338 163.81L264.56 210.81L261.31 212.33L257.29 213.26L252.88 213.53L248.52 213.11L244.63 212.03L92.45 152.59L89.42 150.96L87.54 148.95L87 146.74Z" class="hl-sil" />
+<path d="M341 152.31L340.15 154.49L338 156.43L264.56 203.43L261.31 204.95L257.29 205.89L252.88 206.16L248.52 205.73L244.63 204.66L92.45 145.21L89.42 143.58L87.54 141.57" class="hl-crease" />
+<path d="M158.68 93.59L328.77 160.04" class="hl-lo-line" />
+<circle cx="179.98" cy="93.8" r="1.8" fill="var(--hl-edge)" />
+<circle cx="191.17" cy="98.18" r="1.8" fill="var(--hl-edge)" />
+<circle cx="202.36" cy="102.55" r="1.8" fill="var(--hl-edge)" />
+<path d="M100.65 129.14L101.16 127.83L102.45 126.66L153.16 94.21L155.11 93.3L157.52 92.74L160.17 92.58L162.78 92.83L165.12 93.48L205.4 109.21L207.22 110.19L208.34 111.4L208.67 112.72L208.67 117.64L208.16 118.95L206.87 120.11L156.16 152.56L154.21 153.47L151.8 154.04L149.15 154.2L146.53 153.94L144.2 153.3L103.92 137.56L102.1 136.59L100.97 135.38L100.65 134.06Z" class="hl-sil" />
+<path d="M208.67 112.72L208.16 114.03L206.87 115.19L156.16 147.64L154.21 148.55L151.8 149.12L149.15 149.28L146.53 149.02L144.2 148.38L103.92 132.64L102.1 131.67L100.97 130.46" class="hl-crease" />
+<path d="M195.27 129.32L195.78 128.01L197.08 126.84L218.06 113.42L220.01 112.51L222.42 111.94L225.07 111.78L227.68 112.04L230.02 112.68L308.34 143.28L310.16 144.25L311.29 145.46L311.61 146.79L311.61 152.93L311.11 154.24L309.81 155.41L288.83 168.84L286.88 169.75L284.47 170.31L281.82 170.47L279.2 170.22L276.87 169.57L198.54 138.97L196.73 138L195.6 136.79L195.27 135.47Z" class="hl-hi-plate" />
+<path d="M288.83 162.69L286.88 163.6L284.47 164.16L281.82 164.32L279.2 164.07L276.87 163.42L198.54 132.82L196.73 131.85L195.6 130.64L195.27 129.32L195.78 128.01L197.08 126.84L218.06 113.42L220.01 112.51L222.42 111.94L225.07 111.78L227.68 112.04L230.02 112.68L308.34 143.28L310.16 144.25L311.29 145.46L311.61 146.79L311.11 148.09L309.81 149.26Z" fill="var(--blue-fill)" stroke="none" />
+<path d="M311.61 146.79L311.11 148.09L309.81 149.26L288.83 162.69L286.88 163.6L284.47 164.16L281.82 164.32L279.2 164.07L276.87 163.42L198.54 132.82L196.73 131.85L195.6 130.64" class="hl-edge-line" />
+<path d="M165.55 154.49L166.06 153.18L167.35 152.02L179.59 144.18L181.54 143.27L183.96 142.71L186.6 142.55L189.22 142.8L191.55 143.45L269.88 174.05L271.7 175.02L272.82 176.23L273.15 177.55L273.15 182.47L272.64 183.78L271.35 184.95L259.11 192.78L257.16 193.69L254.74 194.25L252.1 194.41L249.48 194.16L247.15 193.51L168.82 162.91L167 161.94L165.88 160.73L165.55 159.41Z" class="hl-sil" />
+<path d="M273.15 177.55L272.64 178.86L271.35 180.03L259.11 187.86L257.16 188.77L254.74 189.33L252.1 189.49L249.48 189.24L247.15 188.59L168.82 157.99L167 157.02L165.88 155.81" class="hl-crease" />
+</g>
+    <text x="20" y="266" class="t-mono-tag">README · ASSET-ONLY · AUDIT</text>
+    <text x="408" y="266" text-anchor="end" class="t-mono-tag">PYTHON 3.10+</text>
   </g>
 </svg>
