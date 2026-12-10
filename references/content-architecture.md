@@ -1,60 +1,106 @@
 # README Content Architecture
 
-A great GitHub README is an adoption funnel, not an internal wiki. Keep searchable text and copyable commands in Markdown; use SVG only where visual hierarchy or architecture communicates faster than prose.
-
-## 1. Unified 8-Part Bilingual Skeleton (Default for Every Repo)
-
-Default to **bilingual (`README.md` English + `README.zh-CN.md` 简体中文)** with identical section order so every repository in the portfolio feels structurally unified:
-
-| # | Section (EN / ZH) | Goal |
-| :---: | :--- | :--- |
-| **1** | **i18n Switcher** | Top-right `English · 简体中文` switcher |
-| **2** | **Hero Banner + 3 Badges** | Full-width `assets/readme/hero.svg` + 3 real `flat-square` badges |
-| **3** | **Value Hook** | 1–2 plain sentences stating what it solves |
-| **4** | **`## Overview` / `## 核心能力`** | Compact table of modules/modes (+ optional proof/workflow SVG) |
-| **5** | **`## Quick Start` / `## 快速开始`** | Shortest install + first copyable commands/prompts |
-| **6** | **`## Architecture & Boundaries` / `## 架构与边界`** | Key doc links, runtime boundaries, and privacy rules |
-| **7** | **`## Star History`** | Dark-mode-safe `<picture>` Star History chart (included on private repos too so it activates immediately upon going public) |
-| **8** | **`## License` / `## 开源协议`** | License link or private-repo notice |
+A GitHub README is a **user-first adoption funnel**, not an internal design memo. Lead with what the user gets and real proof of the product in action; push internal architecture and module boundaries below Quick Start or into `docs/`.
 
 ---
 
-## 2. Optional Open-Source Modules (Add When Relevant)
+## 1. Unified Bilingual Adoption Funnel (Default)
 
-For public tools, CLI apps, desktop apps, and libraries, selectively plug in these proven modules (skip any module that adds noise to a small repo):
+Default to **bilingual (`README.md` English + `README.zh-CN.md` 简体中文)** with identical section order:
 
-### 2.1 i18n Language Switcher (Multi-language Repos)
-Place directly above the Hero Banner when maintaining `README.md` + `README.zh-CN.md` (or `README.zh.md`) + `README.ja.md`:
+| # | Section (EN / ZH) | Job in the Funnel |
+| :---: | :--- | :--- |
+| **1** | **i18n Switcher** | Top-right `English · 简体中文` link |
+| **2** | **Hero + Badges** | Full-width `assets/readme/hero.svg` + 3–4 verifiable `flat-square` badges |
+| **3** | **Value Hook** | 1–2 plain-language sentences: what it does and for whom |
+| **4** | **Real Proof (`## Showcase` / `## 界面预览`)** | Primary proof matched to repo type (see Section 2) — placed **above** architecture |
+| **5** | **`## Features` / `## 核心功能`** | 3–5 concrete user outcomes in plain language |
+| **6** | **`## Quick Start` / `## 快速开始`** | Shortest install + first copyable command or workflow |
+| **7** | **`## Architecture & Docs` / `## 架构与文档`** *(optional)* | Brief system notes, optional conceptual SVG, privacy/boundaries, links to `docs/` |
+| **8** | **`## Star History` & `## License` / `## 开源协议`** | Dark-mode-safe `<picture>` Star History chart + license link |
 
+---
+
+## 2. Repo-Type Branching Matrix (Primary Proof)
+
+Every repo type earns trust differently. Pick the matching primary proof for Step 4 of the funnel:
+
+| Repo Type | Primary Proof (Show First) | Feature Framing | Where Architecture Goes |
+| :--- | :--- | :--- | :--- |
+| **GUI App** (Web / Desktop / Mobile) | **Real UI screenshot(s)** (`.png`/`.webp`), short `.gif`, or live demo link | Daily workflows & user-visible capabilities (e.g., views, shortcuts, offline sync) | Bottom section or `docs/architecture.md` |
+| **CLI Tool** | **Real terminal command + real stdout** block (or clean terminal capture) | Concrete jobs & 2-column command map (`Command` \| `What it does`) | Bottom section (only if non-obvious) |
+| **Agent Skill** | **Visual output gallery / Before-After showcase** (clickable preview table or 2-col grid) | Supported tasks, trigger prompts, and quality guarantees | Bottom section (references/scripts map) |
+| **Library / SDK** | **5-line copy-paste code snippet** showing input → result | Core API capabilities, ergonomics, and zero-dependency / runtime traits | Bottom section or `docs/` |
+
+### Missing Screenshot Rule for GUI Apps
+When redesigning a **GUI App** that has no screenshots in the repository:
+1. Check if screenshots already exist in `docs/`, `assets/`, `public/`, or recent PRs.
+2. If the app can be launched locally without destructive side effects, capture a clean screenshot into `assets/readme/` (e.g., `preview-light.png` / `preview-dark.png`).
+3. If it cannot be captured automatically, **do not replace it with an architecture SVG**. Insert a clear placeholder comment or explicitly ask the user to drop 1–2 real screenshots into `assets/readme/` so the UI is visible above the fold.
+
+---
+
+## 3. Jargon → User-Value Copy Rewrites
+
+Write for someone deciding in 10 seconds whether to install the project—not for someone already debugging its codebase.
+
+| Avoid (Internal Engineering Memo) | Prefer (User-First Value) |
+| :--- | :--- |
+| "Local-first architecture with SQLite physical schema v1, Sync protocol v4, Better Auth BFF, and CLI envelope v2." | "A fast desktop task & calendar app that works offline first, syncs across your devices, and includes a scriptable CLI." |
+| "Four-stage deterministic pipeline with AST token normalization and headless verification." | "Turns plain text descriptions into crisp, dark-mode-safe SVG diagrams with automatic overlap checks." |
+| `## Overview` listing internal packages (`apps/web`, `packages/core`, `services/bff`) | `## Features` listing user outcomes (e.g., **Timeline & Calendar**, **Instant Search**, **Offline Sync**, **CLI Automation**), with repo layout moved to `## Architecture & Docs` |
+
+---
+
+## 4. Visual Layout Patterns (GitHub-Safe)
+
+Always use `<p align="center">`, repository-relative paths, and descriptive `alt` text.
+
+### Single Hero or Full-Width Screenshot
 ```html
-<p align="right">
-  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja.md">日本語</a>
+<p align="center">
+  <img src="./assets/readme/preview.png" width="100%" alt="App main workspace showing daily timeline and task inbox">
 </p>
 ```
-- Keep all language READMEs structurally aligned and pointing to valid local image paths.
-- Use language-neutral or bilingual diagrams where possible; split into `assets/readme/en/` and `assets/readme/zh/` only when hero copy must be localized.
 
-### 2.2 Status Badges (Max 3–4 Real Badges)
-Place centered below the Hero or title using `style=flat-square`. Only include verifiable metadata (runtime version, npm/PyPI package, CI status, License)—never vanity or fabricated badges:
-
-```markdown
-[![Node.js](https://img.shields.io/badge/node-%3E%3D22-43853d?style=flat-square)](https://nodejs.org)
-[![npm](https://img.shields.io/npm/v/<pkg>?style=flat-square)](https://www.npmjs.com/package/<pkg>)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
+### Light / Dark Theme Screenshots (`<picture>`)
+```html
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/preview-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/preview-light.png" />
+    <img src="./assets/readme/preview-light.png" width="100%" alt="App workspace preview">
+  </picture>
+</p>
 ```
 
-### 2.3 Why This Exists (Pain-Point Contrast)
-Best for tools replacing a messy manual workflow. List 3–5 concrete failure points, followed by 1 sentence stating the project's core model.
+### 2-Column or 3-Column Showcase Grid
+```html
+<p align="center">
+  <img src="./assets/readme/view-1.png" width="49%" alt="Calendar view">
+  <img src="./assets/readme/view-2.png" width="49%" alt="Command palette">
+</p>
+```
 
-### 2.4 Command Map / Supported Targets
-Best for CLIs or multi-platform tools. Use a 2-column table (`Command` | `What it does`) instead of long flag dumps. Collapse long target lists (>12 items) inside `<details>` if they push Quickstart down.
+---
 
-### 2.5 FAQ (3–5 Real Questions)
-Best for tools that touch local state, files, or system permissions (e.g., "Where is state stored?", "Does it overwrite my files?", "How do I recover?").
+## 5. Optional Standard Modules
 
-### 2.6 Star History (Public GitHub Repos Only)
-Place directly above `## License` once the public `<owner>/<repo>` is known. Use GitHub's `<picture>` dark/light media query so the chart matches both themes:
+### i18n Switcher
+```html
+<p align="right">
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
+```
 
+### Verifiable Badges (Max 3–4, `style=flat-square`)
+Only include verifiable metadata (runtime version, package registry, CI status, License).
+```markdown
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22-43853d?style=flat-square)](https://nodejs.org)
+[![License](https://img.shields.io/badge/license-MIT-0F172A?style=flat-square)](./LICENSE)
+```
+
+### Star History (Directly above `## License`)
 ```html
 ## Star History
 
@@ -67,39 +113,15 @@ Place directly above `## License` once the public `<owner>/<repo>` is known. Use
 </a>
 ```
 
-### 2.7 Development & Platform Notes
-For open-source apps/libraries, keep local build/test commands and OS-specific install notes (e.g., macOS Gatekeeper quarantine notes) near the bottom, or fold lengthy details into `<details>` / `docs/`.
+### FAQ / Development Notes
+Keep FAQ (3–5 real questions about data storage, privacy, or recovery) and local dev/build instructions near the bottom or inside `<details>` so Quick Start stays effortless.
 
 ---
 
-## 3. Multi-Column Image Grid Patterns (GitHub-Safe)
+## 6. Copy Tightening Rules
 
-Always use `<p align="center">` with repository-relative paths and descriptive `alt` text:
-
-```html
-<!-- Full-width hero or workflow -->
-<p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="项目名：一句话核心价值">
-</p>
-
-<!-- 2-column comparison or showcase -->
-<p align="center">
-  <img src="./examples/case-1.svg" width="49%" alt="示例 1 说明">
-  <img src="./examples/case-2.svg" width="49%" alt="示例 2 说明">
-</p>
-
-<!-- 3-column showcase -->
-<p align="center">
-  <img src="./examples/a.svg" width="32%" alt="示例 A">
-  <img src="./examples/b.svg" width="32%" alt="示例 B">
-  <img src="./examples/c.svg" width="32%" alt="示例 C">
-</p>
-```
-
-## 4. Copy Deletion Rules
-
-Cut or move out of the opening screen:
-- Repeated marketing adjectives ("revolutionary", "next-generation", "powerful", "seamless").
-- Full directory trees before the reader knows what the project does.
-- Changelogs, contributor lists, and deep configuration matrices (move to `docs/` or collapse in `<details>`).
-- Unverified claims (never fabricate star counts, speedups, or compatibility matrices).
+Keep out of the opening screen:
+- Empty hype adjectives ("revolutionary", "next-generation", "seamless", "powerful").
+- Full directory trees, database schemas, and protocol version tables before the reader knows what the app does.
+- Changelogs, contributor walls, and exhaustive flag dumps (move to `docs/` or `<details>`).
+- Unverified claims (never invent star counts, benchmarks, or compatibility matrices).

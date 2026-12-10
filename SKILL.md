@@ -1,70 +1,69 @@
 ---
 name: vint-readme-design
-description: Redesign GitHub README homepages or produce GitHub-safe pure-SVG README visual assets (hero banners, before/after cards, workflow strips, architecture diagrams) in Vint's minimalist pure-white line-art visual system. Use when a user asks to beautify, redesign, simplify, or audit a GitHub README, or create README hero/diagram assets. Do not invent metrics, benchmarks, or private paths.
+description: Redesign GitHub README homepages into user-first adoption funnels that lead with real product proof (UI screenshots, CLI output, or live examples) and plain-language features before architecture. Use when a user asks to write, redesign, simplify, or audit a GitHub README, or to decide what visual assets (real screenshots vs. `$vint-draw` SVGs) a README needs.
 ---
 
-Turn any repository README into a calm, high-signal homepage that explains the project in 10 seconds and gets readers to their first command in 30 seconds—using Markdown for searchable text/commands and deterministic pure-white SVG for visual structure.
+Turn any repository README into a **user-first adoption funnel** that answers three questions in 15 seconds—**what it does**, **what it looks like in action (real proof)**, and **how to try it**—before mentioning internal architecture.
 
 ## Modes
 
 Confirm or infer one execution mode before editing:
-- **README mode** — restructure reading order, tighten copy, produce matching SVG assets under `assets/readme/`, and update `README.md`.
-- **Asset-only mode** — create only the requested SVG assets (hero, before/after, workflow, diagram) under `assets/readme/`; leave `README.md` untouched unless embedding is explicitly requested.
-- **Audit mode** — inspect an existing README for clarity, proof order, broken assets, and privacy leaks without editing files.
+- **README mode** — restructure reading order around user value and real proof, tighten copy, align visual assets under `assets/readme/`, and update `README.md` (+ `README.zh-CN.md`).
+- **Asset-only mode** — plan and produce only the requested README visual assets under `assets/readme/`; leave `README.md` untouched unless embedding is requested.
+- **Audit mode** — inspect an existing README for user-first clarity, missing real proof, broken links/assets, SVG safety, and privacy leaks without editing files.
 
-If the user's scope is ambiguous (e.g., "beautify this repo"), ask once whether they want **README mode**, **Asset-only mode**, or **Audit mode**.
+If the scope is ambiguous (e.g., "beautify this repo"), ask once which mode the user wants.
 
 ## Workflow
 
-Execute in order. Complete each step's exit check before moving on.
+Execute in order. Satisfy each step's exit check before moving on.
 
-### 1. Inspect real repository facts
-Read the existing `README.md`, directory tree, package metadata, real outputs/screenshots, and license. Extract a 4-line brief before writing or drawing anything:
-- **Audience**: who uses this repo
-- **One-sentence value**: what problem it solves in plain language
-- **Primary proof**: real screenshot, output, or mechanism (never invent stars, benchmarks, or fake testimonials)
-- **First action**: shortest install + first command
+### 1. Classify the repo and extract a user-first brief
+Inspect the existing `README.md`, directory tree, entrypoints, UI views or CLI commands, existing screenshots/demos, package metadata, and license. Produce a **5-line grounded brief** before writing or drawing:
+- **Repo type**: `GUI App` (Web / Desktop / Mobile) | `CLI Tool` | `Agent Skill` | `Library / SDK`
+- **Audience & plain-language value**: who uses it and what it does for them in 1–2 sentences free of internal jargon (protocol versions, schema names, BFF/envelope internals)
+- **Top 3–5 user features**: concrete outcomes a user experiences, not internal modules or tables
+- **Real proof inventory**: existing UI screenshots/GIFs/live URL (for GUI apps), real terminal output (for CLIs), output gallery (for skills), or 5-line snippet (for libraries). For a **GUI App** with zero screenshots in the repo, either capture a real screenshot if the app runs locally or explicitly ask the user for one—never substitute an architecture SVG as UI proof
+- **First action**: shortest install/run command to reach the first result
 
-Exclude private material by default: personal absolute paths, credentials, raw logs, and internal-only links.
+Keep private material out of public files: personal absolute paths, credentials, raw logs, and internal-only links.
 
-*Done when*: the 4-line brief is grounded 100% in verified repository files.
+*Done when*: all 5 lines are verified from repository files, and every GUI App has either a real screenshot/demo path or an explicit user-facing note requesting one.
 
-### 2. Structure the README reading order (README mode)
-Follow [`references/content-architecture.md`](references/content-architecture.md). Every repository uses the **same unified bilingual structure** (`README.md` English default + `README.zh-CN.md` 简体中文) unless the user explicitly asks for single-language:
+### 2. Build the user-first adoption funnel (README mode)
+Read [`references/content-architecture.md`](references/content-architecture.md) and select the proof pattern matching the repo type. Default to **bilingual (`README.md` English + `README.zh-CN.md` 简体中文)** with identical section order unless the user requests single-language:
 1. **Top-right i18n Switcher** (`English · 简体中文`)
-2. **Hero Banner** (`assets/readme/hero.svg`) + **3 `flat-square` Badges**
-3. **One-sentence value** (1–2 plain sentences)
-4. **`## Overview` / `## 核心能力`** (compact table + optional visual proof grid)
-5. **`## Quick Start` / `## 快速开始`** (install + key commands/prompts)
-6. **`## Architecture & Boundaries` / `## 架构与边界`** (doc links, limits, privacy)
-7. **`## Star History`** (dark-mode-safe `<picture>` chart, pre-wired for both public and future-public repos)
-8. **`## License` / `## 开源协议`**
+2. **Hero Banner** (`assets/readme/hero.svg` or real product hero) + **max 3–4 verifiable `flat-square` badges**
+3. **Plain-language Value Hook** (1–2 sentences answering "what is this and why care?")
+4. **Real Visual Proof (`## Showcase` / `## 界面预览` or inline proof)** — real UI screenshots/GIF/demo for GUI Apps; real command + output for CLIs; output gallery for Agent Skills; 5-line usage snippet for Libraries
+5. **`## Features` / `## 核心功能`** — 3–5 concrete user outcomes in plain language (feature bullets or scannable table)
+6. **`## Quick Start` / `## 快速开始`** — copyable install + first command/workflow in Markdown
+7. **`## Architecture & Docs` / `## 架构与文档`** *(optional, always after Quick Start)* — brief overview, optional conceptual diagram, boundaries, and links to `docs/`
+8. **`## Star History`** (dark-mode-safe `<picture>` chart) & **`## License` / `## 开源协议`**
 
-*Done when*: every section has a distinct job, zero repeated slogans, and all commands remain copyable Markdown (never rasterized inside images).
+*Done when*: a first-time visitor understands what the project does and sees real proof before encountering any architecture diagram or internal terminology, and all commands remain copyable Markdown.
 
-### 3. Build GitHub-safe SVG assets in Vint's visual system
-Consult [`references/visual-system.md`](references/visual-system.md) and [`references/github-svg-rules.md`](references/github-svg-rules.md).
-- Canvas: pure white `#FFFFFF` rounded frame (`rx="14"`, `stroke="#E2E8F0"`), ensuring clean contrast on both GitHub Light and Dark themes.
-- Header: top-left bold-italic title (`#0F172A`) + light-gray italic subtitle (`#94A3B8`).
-- Visual grammar: solid semantic pills (`#2563EB` / `#EA580C` / `#16A34A` / `#EC4899`), pastel rounded cards, `#1E293B` geometric line-art icons (`1.6–1.7px`) with pastel spot fills, and semantic dashed arrows.
-- Keep SVGs 100% self-contained: no `<script>`, no `<foreignObject>`, no external fonts, no unverified base64 bloat, and no text clipping.
+### 3. Choose and produce visual assets
+Read [`references/visual-system.md`](references/visual-system.md) and [`references/github-svg-rules.md`](references/github-svg-rules.md).
+- **Real UI / Product Proof**: use real screenshots (`.png`/`.webp`) or short `.gif` captures stored in `assets/readme/`. Use `<picture>` with `prefers-color-scheme` when both light and dark captures exist.
+- **Hero Banners & Conceptual SVGs**: delegate styling, typography, light/dark tokens, and layout blueprints to **`$vint-draw`** as the single source of truth. Follow GitHub's SVG sanitizer rules (`no <script>`, `no <foreignObject>`, `no @import`, explicit opaque `--canvas` background, `< 50 KB`).
 
-*Done when*: every SVG parses as valid XML, lives in `assets/readme/` (or `examples/`), and uses only repository-relative paths.
+*Done when*: real product proof uses real captures/outputs, any new or edited SVG passes `$vint-draw`'s `verify-svg.mjs --strict`, and all paths are repository-relative under `assets/readme/` (or `examples/`).
 
 ### 4. Audit and hand off
-Run the bundled deterministic auditor:
+Run the deterministic README auditor:
 
 ```bash
 python3 scripts/audit_readme.py /path/to/repo/README.md [README.zh-CN.md ...]
 ```
 
-Fix any errors (missing local assets, missing `alt` text, leaked absolute paths, forbidden SVG tags, or oversized files). Show the user what changed and do not commit, push, or open PRs without explicit approval.
+Resolve all errors (broken links/assets, missing `alt`, leaked personal paths, forbidden SVG tags, oversized SVGs) and review any structural warnings (e.g., architecture placed before features/proof, or GUI app missing real screenshots). Summarize what changed and wait for user approval before committing, pushing, or opening PRs.
 
-*Done when*: `audit_readme.py` exits 0 with zero errors.
+*Done when*: `audit_readme.py` exits 0 with zero errors and any remaining warnings are explicitly reported to the user.
 
 ## Reference pointers
 
-- [`references/content-architecture.md`](references/content-architecture.md) — **Read in Step 2.** Section sequencing, copy-cutting rules, multi-column example grids, and anti-patterns.
-- [`references/visual-system.md`](references/visual-system.md) — **Read in Step 3.** Vint's pure-white visual tokens, semantic palette, hero composition formula, and alignment with `$vint-draw`.
-- [`references/github-svg-rules.md`](references/github-svg-rules.md) — **Read in Step 3.** GitHub Markdown/SVG renderer constraints, dark-mode safety, typography sizing, and file-size budgets.
-- [`scripts/audit_readme.py`](scripts/audit_readme.py) — **Run in Step 4.** Zero-dependency Python 3 checker for README links, local assets, `alt` attributes, SVG safety, and personal path leaks.
+- [`references/content-architecture.md`](references/content-architecture.md) — **Read in Step 2.** Repo-type branching matrix, user-first section sequence, screenshot showcase patterns, and jargon-to-value copy rewrites.
+- [`references/visual-system.md`](references/visual-system.md) — **Read in Step 3.** Screenshot-vs-SVG decision rule and `$vint-draw` delegation contract.
+- [`references/github-svg-rules.md`](references/github-svg-rules.md) — **Read in Step 3.** GitHub Markdown/SVG sanitizer constraints, dark-mode canvas safety, and file-size budgets.
+- [`scripts/audit_readme.py`](scripts/audit_readme.py) — **Run in Step 4.** Zero-dependency Python 3 checker for links, assets, `alt` attributes, SVG safety, privacy leaks, and user-first structure.
